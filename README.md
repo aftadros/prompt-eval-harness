@@ -9,6 +9,7 @@ This is that harness, kept deliberately small. No framework: a golden set, a pil
 of checks, and a runner that puts two score columns next to each other.
 
 ```
+python -m pip install pyyaml                                # needs Python 3.11+
 python -m harness validate                                  # no model needed
 python -m harness run     --prompt prompts/v1.txt --n 5
 python -m harness run     --prompt prompts/v2.txt --n 5
@@ -16,7 +17,7 @@ python -m harness compare runs/run-<A> runs/run-<B>
 ```
 
 `models.yaml` points the default `local` model at an OpenAI-compatible endpoint
-on loopback, so nothing here needs an API key or a network connection. You do
+on loopback, so a local run needs no API key or network connection. You do
 need a server on that port serving the model id named in `models.yaml`. The
 runner reads `GET /v1/models` first and refuses the run if the server is serving
 something else, because an endpoint that answers for an unknown id will hand you
@@ -157,8 +158,8 @@ commit. The code, the fifty cases, the fixtures, the prompts and this README
 were built in August 2026 in working sessions I ran with Claude Code. I set
 each piece of work and read what came back; where it was wrong, I pushed back.
 The calls I made along the way are recorded in the commit messages and in
-`design/`. The hand labels in `labels/` are mine alone. They are the one thing
-in this repo that has to come from a person reading the outputs.
+`design/`. Hand labels are the one thing that has to come from a person reading
+the outputs, and there are none yet (see `labels/README.md`).
 
 ## License
 
